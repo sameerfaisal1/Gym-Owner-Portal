@@ -3,7 +3,7 @@
  */
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { authService } from "../services/auth.service.js";
-
+//NEW
 export const authController = {
   login: asyncHandler(async (req, res) => {
     const data = await authService.login(req.body.email, req.body.password);
