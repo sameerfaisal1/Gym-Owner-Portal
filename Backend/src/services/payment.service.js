@@ -23,7 +23,9 @@ function toClient(row) {
     phone: row.phone,
     membershipType: row.membership_type,
     memberMonthlyFee:
-      row.member_monthly_fee != null ? Number(row.member_monthly_fee) : undefined,
+      row.member_monthly_fee != null
+        ? Number(row.member_monthly_fee)
+        : undefined,
     amount: Number(row.amount),
     paymentMonth: row.payment_month,
     paymentDate: row.payment_date,
@@ -44,8 +46,10 @@ function validatePayment(data) {
   if (Number.isNaN(data.amount) || data.amount <= 0) {
     throw new AppError("Amount must be greater than 0", 400);
   }
-  if (!METHODS.includes(data.method)) throw new AppError("Invalid payment method", 400);
-  if (!STATUSES.includes(data.status)) throw new AppError("Invalid payment status", 400);
+  if (!METHODS.includes(data.method))
+    throw new AppError("Invalid payment method", 400);
+  if (!STATUSES.includes(data.status))
+    throw new AppError("Invalid payment status", 400);
 }
 
 export const paymentService = {
@@ -115,10 +119,13 @@ export const paymentService = {
 
     const duplicate = await paymentRepository.findByMemberAndMonth(
       data.memberId,
-      data.paymentMonth
+      data.paymentMonth,
     );
     if (duplicate) {
-      throw new AppError("This member already has a payment for that month", 409);
+      throw new AppError(
+        "This member already has a payment for that month",
+        409,
+      );
     }
 
     return toClient(await paymentRepository.create(data));
@@ -134,7 +141,8 @@ export const paymentService = {
       paymentDate: body.paymentDate || existing.payment_date,
       method: body.method || existing.method,
       status: body.status || existing.status,
-      notes: body.notes !== undefined ? body.notes?.trim() || null : existing.notes,
+      notes:
+        body.notes !== undefined ? body.notes?.trim() || null : existing.notes,
       confirmedAt:
         (body.status || existing.status) === "paid"
           ? existing.confirmed_at || new Date()
@@ -145,10 +153,13 @@ export const paymentService = {
     if (data.paymentMonth !== existing.payment_month) {
       const duplicate = await paymentRepository.findByMemberAndMonth(
         existing.member_id,
-        data.paymentMonth
+        data.paymentMonth,
       );
       if (duplicate && duplicate.id !== Number(id)) {
-        throw new AppError("This member already has a payment for that month", 409);
+        throw new AppError(
+          "This member already has a payment for that month",
+          409,
+        );
       }
     }
 
