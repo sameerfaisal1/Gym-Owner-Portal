@@ -29,6 +29,7 @@ export const adminRepository = {
     return this.findById(id);
   },
 
+<<<<<<< HEAD
   forgotPassword(email, passwordHash) {
     return query(
       "UPDATE ADMINS SET password_hash = :passwordHash, updated_at = CURRENT_TIMESTAMP WHERE email = :email",
@@ -39,6 +40,8 @@ export const adminRepository = {
     );
   },
 
+=======
+>>>>>>> 0155f8f6ce3e609aca92fa7c671ffea44e2e3576
   updatePassword(id, passwordHash) {
     return query(
       "UPDATE admins SET password_hash = :passwordHash WHERE id = :id",

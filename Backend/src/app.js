@@ -26,7 +26,11 @@ app.use(
       callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
+<<<<<<< HEAD
   }),
+=======
+  })
+>>>>>>> 0155f8f6ce3e609aca92fa7c671ffea44e2e3576
 );
 app.use(express.json());
 
@@ -34,7 +38,10 @@ app.get("/api/health", (_req, res) => {
   res.json({ success: true, message: "Muscle Mania Gym API is running" });
 });
 
+<<<<<<< HEAD
 debugger;
+=======
+>>>>>>> 0155f8f6ce3e609aca92fa7c671ffea44e2e3576
 app.use("/api/auth", authRoutes);
 app.use("/api/members", requireAuth, memberRoutes);
 app.use("/api/payments", requireAuth, paymentRoutes);

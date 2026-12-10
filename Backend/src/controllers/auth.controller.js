@@ -10,6 +10,7 @@ export const authController = {
     res.json({ success: true, data });
   }),
 
+<<<<<<< HEAD
   forgotPassword: asyncHandler(async (req, res) => {
     const data = await authService.forgotPassword(
       req.body.email,
@@ -18,6 +19,8 @@ export const authController = {
     res.json({ success: true, data });
   }),
 
+=======
+>>>>>>> 0155f8f6ce3e609aca92fa7c671ffea44e2e3576
   me: asyncHandler(async (req, res) => {
     const data = await authService.me(req.user.id);
     res.json({ success: true, data });
