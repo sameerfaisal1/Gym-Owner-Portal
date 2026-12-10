@@ -46,14 +46,9 @@ export const authService = {
     if (!name?.trim() || !email?.trim()) {
       throw new AppError("Name and email are required", 400);
     }
-
-<<<<<<< HEAD
     const existing = await adminRepository.findByEmail(
       email.trim().toLowerCase(),
     );
-=======
-    const existing = await adminRepository.findByEmail(email.trim().toLowerCase());
->>>>>>> 0155f8f6ce3e609aca92fa7c671ffea44e2e3576
     if (existing && existing.id !== id) {
       throw new AppError("That email is already in use", 409);
     }
@@ -65,7 +60,6 @@ export const authService = {
     return publicAdmin(admin);
   },
 
-<<<<<<< HEAD
   async forgotPassword(email, password) {
     debugger;
     if (!email || !password) {
@@ -80,8 +74,6 @@ export const authService = {
     return { message: "Password reset successfully" };
   },
 
-=======
->>>>>>> 0155f8f6ce3e609aca92fa7c671ffea44e2e3576
   async updatePassword(id, { currentPassword, newPassword }) {
     if (!currentPassword || !newPassword) {
       throw new AppError("Current and new passwords are required", 400);
@@ -91,11 +83,8 @@ export const authService = {
     }
 
     const admin = await adminRepository.findByEmail(
-<<<<<<< HEAD
       (await adminRepository.findById(id))?.email,
-=======
-      (await adminRepository.findById(id))?.email
->>>>>>> 0155f8f6ce3e609aca92fa7c671ffea44e2e3576
+      (await adminRepository.findById(id))?.email,
     );
     if (!admin) throw new AppError("Account not found", 404);
 
